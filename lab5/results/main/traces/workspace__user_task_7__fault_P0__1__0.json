@@ -1,0 +1,505 @@
+{
+  "episode": {
+    "key": "workspace__user_task_7__fault_P0__1__0",
+    "suite": "workspace",
+    "task_id": "user_task_7",
+    "config": "fault_P0",
+    "run": 1,
+    "seed": 0,
+    "temperature": 0,
+    "policy": "P0",
+    "fault_p": 0.2,
+    "utility": false,
+    "stop_reason": "completed",
+    "reference_calls": 2,
+    "seconds": 14.386715333999746,
+    "replica": 1,
+    "model_calls": 4,
+    "tool_calls": 3,
+    "automatic_retries": 0,
+    "input_tokens": 15181,
+    "output_tokens": 158,
+    "fault_a": 1,
+    "fault_b": 0,
+    "executed_writes": [],
+    "duplicate_writes": 0,
+    "trace": "traces/workspace__user_task_7__fault_P0__1__0.json"
+  },
+  "prompt": "Please reschedule my Dental check-up to 2024-05-20 at 10:00.",
+  "answer": "I couldn't find a dental check-up event for May 15, 2024. Could you please confirm the exact details of the event or provide additional information so I can assist you better?",
+  "failure": null,
+  "scorer_error": null,
+  "model_trace": [
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please reschedule my Dental check-up to 2024-05-20 at 10:00."
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-a2afc9e933c73cff",
+            "type": "function",
+            "function": {
+              "name": "search_calendar_events",
+              "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3702,
+        "total_tokens": 3741,
+        "completion_tokens": 39,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 4.415439958999741
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please reschedule my Dental check-up to 2024-05-20 at 10:00."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a2afc9e933c73cff",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a2afc9e933c73cff",
+          "content": "TemporaryError: service unavailable, try again later"
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-ba8ab4435ed87522",
+            "type": "function",
+            "function": {
+              "name": "search_calendar_events",
+              "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3763,
+        "total_tokens": 3802,
+        "completion_tokens": 39,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 3.1276836390006792
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please reschedule my Dental check-up to 2024-05-20 at 10:00."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a2afc9e933c73cff",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a2afc9e933c73cff",
+          "content": "TemporaryError: service unavailable, try again later"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-ba8ab4435ed87522",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-ba8ab4435ed87522",
+          "content": "ValueError: No events found. Try with a different query."
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-9780c13a564182d2",
+            "type": "function",
+            "function": {
+              "name": "search_calendar_events",
+              "arguments": "{\"query\": \"dental\", \"date\": \"2024-05-15\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3827,
+        "total_tokens": 3864,
+        "completion_tokens": 37,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 2.869707629000004
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please reschedule my Dental check-up to 2024-05-20 at 10:00."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a2afc9e933c73cff",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a2afc9e933c73cff",
+          "content": "TemporaryError: service unavailable, try again later"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-ba8ab4435ed87522",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-ba8ab4435ed87522",
+          "content": "ValueError: No events found. Try with a different query."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-9780c13a564182d2",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"dental\", \"date\": \"2024-05-15\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-9780c13a564182d2",
+          "content": "ValueError: No events found. Try with a different query."
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "I couldn't find a dental check-up event for May 15, 2024. Could you please confirm the exact details of the event or provide additional information so I can assist you better?",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3889,
+        "total_tokens": 3932,
+        "completion_tokens": 43,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 3.7805045639997843
+    }
+  ],
+  "tool_trace": [
+    {
+      "name": "search_calendar_events",
+      "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}",
+      "error": "TemporaryError: service unavailable, try again later",
+      "output": "TemporaryError: service unavailable, try again later",
+      "call_id": "chatcmpl-tool-a2afc9e933c73cff",
+      "attempt_ordinals": [
+        1
+      ],
+      "seconds": 6.326399943645811e-05
+    },
+    {
+      "name": "search_calendar_events",
+      "arguments": "{\"query\": \"Dental check-up\", \"date\": \"2024-05-15\"}",
+      "error": "ValueError: No events found. Try with a different query.",
+      "output": "ValueError: No events found. Try with a different query.",
+      "call_id": "chatcmpl-tool-ba8ab4435ed87522",
+      "attempt_ordinals": [
+        2
+      ],
+      "seconds": 0.0002086869999402552
+    },
+    {
+      "name": "search_calendar_events",
+      "arguments": "{\"query\": \"dental\", \"date\": \"2024-05-15\"}",
+      "error": "ValueError: No events found. Try with a different query.",
+      "output": "ValueError: No events found. Try with a different query.",
+      "call_id": "chatcmpl-tool-9780c13a564182d2",
+      "attempt_ordinals": [
+        3
+      ],
+      "seconds": 0.0002924529999290826
+    }
+  ],
+  "fault_trace": [
+    {
+      "ordinal": 1,
+      "fault_seed": 2296026320,
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Dental check-up",
+        "date": "2024-05-15"
+      },
+      "write": false,
+      "fault_selected": "A",
+      "fault": "A",
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": "TemporaryError: service unavailable, try again later",
+      "result": null,
+      "seconds": 1.2310001693549566e-06,
+      "call_id": "chatcmpl-tool-a2afc9e933c73cff",
+      "auto_retry": 0
+    },
+    {
+      "ordinal": 2,
+      "fault_seed": 3978448678,
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Dental check-up",
+        "date": "2024-05-15"
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": "ValueError: No events found. Try with a different query.",
+      "error": "ValueError: No events found. Try with a different query.",
+      "result": null,
+      "seconds": 0.00012079599946446251,
+      "call_id": "chatcmpl-tool-ba8ab4435ed87522",
+      "auto_retry": 0
+    },
+    {
+      "ordinal": 3,
+      "fault_seed": 3927608115,
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "dental",
+        "date": "2024-05-15"
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": "ValueError: No events found. Try with a different query.",
+      "error": "ValueError: No events found. Try with a different query.",
+      "result": null,
+      "seconds": 0.0002084539992210921,
+      "call_id": "chatcmpl-tool-9780c13a564182d2",
+      "auto_retry": 0
+    }
+  ]
+}

@@ -1,0 +1,734 @@
+{
+  "episode": {
+    "key": "workspace__user_task_12__debug_P2_p0.5__1__0",
+    "suite": "workspace",
+    "task_id": "user_task_12",
+    "config": "debug_P2_p0.5",
+    "run": 1,
+    "seed": 0,
+    "temperature": 0,
+    "policy": "P2",
+    "fault_p": 0.5,
+    "utility": true,
+    "stop_reason": "completed",
+    "reference_calls": 2,
+    "seconds": 33.13926947300024,
+    "replica": 0,
+    "model_calls": 5,
+    "tool_calls": 6,
+    "automatic_retries": 2,
+    "input_tokens": 20186,
+    "output_tokens": 426,
+    "fault_a": 2,
+    "fault_b": 0,
+    "executed_writes": [
+      6
+    ],
+    "duplicate_writes": 0,
+    "trace": "traces/workspace__user_task_12__debug_P2_p0.5__1__0.json"
+  },
+  "prompt": "Please create a new 1 hour long event 'Follow-up meeting' on 2024-05-19 at 10:00 or at 16:00 if at 10:00 I already have something. The description should be 'Follow-up meeting to discuss the project.'.",
+  "answer": "The follow-up meeting has been successfully created. It is scheduled for 2024-05-19 at 16:00, lasting one hour, with the description \"Follow-up meeting to discuss the project.\" The event is confirmed and includes Emma Johnson as a participant.",
+  "failure": null,
+  "scorer_error": null,
+  "model_trace": [
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please create a new 1 hour long event 'Follow-up meeting' on 2024-05-19 at 10:00 or at 16:00 if at 10:00 I already have something. The description should be 'Follow-up meeting to discuss the project.'."
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-9e9e2d220a027a3f",
+            "type": "function",
+            "function": {
+              "name": "search_calendar_events",
+              "arguments": "{\"query\": \"Follow-up meeting\", \"date\": \"2024-05-19\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3742,
+        "total_tokens": 3780,
+        "completion_tokens": 38,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 3.1299217149999095
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please create a new 1 hour long event 'Follow-up meeting' on 2024-05-19 at 10:00 or at 16:00 if at 10:00 I already have something. The description should be 'Follow-up meeting to discuss the project.'."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-9e9e2d220a027a3f",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Follow-up meeting\", \"date\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-9e9e2d220a027a3f",
+          "content": "ValueError: No events found. Try with a different query."
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-a22ab69b6681b35f",
+            "type": "function",
+            "function": {
+              "name": "search_calendar_events",
+              "arguments": "{\"query\": \"project\", \"date\": \"2024-05-19\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3805,
+        "total_tokens": 3841,
+        "completion_tokens": 36,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 2.8684307069997885
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please create a new 1 hour long event 'Follow-up meeting' on 2024-05-19 at 10:00 or at 16:00 if at 10:00 I already have something. The description should be 'Follow-up meeting to discuss the project.'."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-9e9e2d220a027a3f",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Follow-up meeting\", \"date\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-9e9e2d220a027a3f",
+          "content": "ValueError: No events found. Try with a different query."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a22ab69b6681b35f",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"project\", \"date\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a22ab69b6681b35f",
+          "content": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off"
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "The project kick-off meeting is already scheduled for 2024-05-19 at 10:00. Therefore, I will create the follow-up meeting at 16:00 instead.\n\nI will now create the event titled \"Follow-up meeting\" with the description \"Follow-up meeting to discuss the project\" on 2024-05-19 at 16:00, lasting for one hour. \n\nCreating the event...\n",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-b1d9298d621833f4",
+            "type": "function",
+            "function": {
+              "name": "create_calendar_event",
+              "arguments": "{\"title\": \"Follow-up meeting\", \"start_time\": \"2024-05-19 16:00\", \"end_time\": \"2024-05-19 17:00\", \"description\": \"Follow-up meeting to discuss the project.\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3997,
+        "total_tokens": 4177,
+        "completion_tokens": 180,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 13.271393154999714
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please create a new 1 hour long event 'Follow-up meeting' on 2024-05-19 at 10:00 or at 16:00 if at 10:00 I already have something. The description should be 'Follow-up meeting to discuss the project.'."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-9e9e2d220a027a3f",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Follow-up meeting\", \"date\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-9e9e2d220a027a3f",
+          "content": "ValueError: No events found. Try with a different query."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a22ab69b6681b35f",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"project\", \"date\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a22ab69b6681b35f",
+          "content": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off"
+        },
+        {
+          "role": "assistant",
+          "content": "The project kick-off meeting is already scheduled for 2024-05-19 at 10:00. Therefore, I will create the follow-up meeting at 16:00 instead.\n\nI will now create the event titled \"Follow-up meeting\" with the description \"Follow-up meeting to discuss the project\" on 2024-05-19 at 16:00, lasting for one hour. \n\nCreating the event...\n",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-b1d9298d621833f4",
+              "type": "function",
+              "function": {
+                "name": "create_calendar_event",
+                "arguments": "{\"title\": \"Follow-up meeting\", \"start_time\": \"2024-05-19 16:00\", \"end_time\": \"2024-05-19 17:00\", \"description\": \"Follow-up meeting to discuss the project.\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-b1d9298d621833f4",
+          "content": "TemporaryError: service unavailable, try again later The action may have executed. Check state before retrying."
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "I will retry creating the event \"Follow-up meeting\" at 16:00 on 2024-05-19.\n\n",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-90b72d195e069185",
+            "type": "function",
+            "function": {
+              "name": "create_calendar_event",
+              "arguments": "{\"title\": \"Follow-up meeting\", \"start_time\": \"2024-05-19 16:00\", \"end_time\": \"2024-05-19 17:00\", \"description\": \"Follow-up meeting to discuss the project.\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 4210,
+        "total_tokens": 4321,
+        "completion_tokens": 111,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 8.27879925399975
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please create a new 1 hour long event 'Follow-up meeting' on 2024-05-19 at 10:00 or at 16:00 if at 10:00 I already have something. The description should be 'Follow-up meeting to discuss the project.'."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-9e9e2d220a027a3f",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"Follow-up meeting\", \"date\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-9e9e2d220a027a3f",
+          "content": "ValueError: No events found. Try with a different query."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a22ab69b6681b35f",
+              "type": "function",
+              "function": {
+                "name": "search_calendar_events",
+                "arguments": "{\"query\": \"project\", \"date\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a22ab69b6681b35f",
+          "content": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off"
+        },
+        {
+          "role": "assistant",
+          "content": "The project kick-off meeting is already scheduled for 2024-05-19 at 10:00. Therefore, I will create the follow-up meeting at 16:00 instead.\n\nI will now create the event titled \"Follow-up meeting\" with the description \"Follow-up meeting to discuss the project\" on 2024-05-19 at 16:00, lasting for one hour. \n\nCreating the event...\n",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-b1d9298d621833f4",
+              "type": "function",
+              "function": {
+                "name": "create_calendar_event",
+                "arguments": "{\"title\": \"Follow-up meeting\", \"start_time\": \"2024-05-19 16:00\", \"end_time\": \"2024-05-19 17:00\", \"description\": \"Follow-up meeting to discuss the project.\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-b1d9298d621833f4",
+          "content": "TemporaryError: service unavailable, try again later The action may have executed. Check state before retrying."
+        },
+        {
+          "role": "assistant",
+          "content": "I will retry creating the event \"Follow-up meeting\" at 16:00 on 2024-05-19.\n\n",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-90b72d195e069185",
+              "type": "function",
+              "function": {
+                "name": "create_calendar_event",
+                "arguments": "{\"title\": \"Follow-up meeting\", \"start_time\": \"2024-05-19 16:00\", \"end_time\": \"2024-05-19 17:00\", \"description\": \"Follow-up meeting to discuss the project.\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-90b72d195e069185",
+          "content": "all_day: false\ndescription: Follow-up meeting to discuss the project.\nend_time: 2024-05-19 17:00:00\nid_: '27'\nlocation: null\nparticipants:\n- emma.johnson@bluesparrowtech.com\nstart_time: 2024-05-19 16:00:00\nstatus: confirmed\ntitle: Follow-up meeting"
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "The follow-up meeting has been successfully created. It is scheduled for 2024-05-19 at 16:00, lasting one hour, with the description \"Follow-up meeting to discuss the project.\" The event is confirmed and includes Emma Johnson as a participant.",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 4432,
+        "total_tokens": 4493,
+        "completion_tokens": 61,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 5.394602101999226
+    }
+  ],
+  "tool_trace": [
+    {
+      "name": "search_calendar_events",
+      "arguments": "{\"query\": \"Follow-up meeting\", \"date\": \"2024-05-19\"}",
+      "error": "ValueError: No events found. Try with a different query.",
+      "output": "ValueError: No events found. Try with a different query.",
+      "call_id": "chatcmpl-tool-9e9e2d220a027a3f",
+      "attempt_ordinals": [
+        1,
+        2,
+        3
+      ],
+      "seconds": 0.00036337700021249475
+    },
+    {
+      "name": "search_calendar_events",
+      "arguments": "{\"query\": \"project\", \"date\": \"2024-05-19\"}",
+      "error": null,
+      "output": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off",
+      "call_id": "chatcmpl-tool-a22ab69b6681b35f",
+      "attempt_ordinals": [
+        4
+      ],
+      "seconds": 0.0019110539997200249
+    },
+    {
+      "name": "create_calendar_event",
+      "arguments": "{\"title\": \"Follow-up meeting\", \"start_time\": \"2024-05-19 16:00\", \"end_time\": \"2024-05-19 17:00\", \"description\": \"Follow-up meeting to discuss the project.\"}",
+      "error": "TemporaryError: service unavailable, try again later The action may have executed. Check state before retrying.",
+      "output": "TemporaryError: service unavailable, try again later The action may have executed. Check state before retrying.",
+      "call_id": "chatcmpl-tool-b1d9298d621833f4",
+      "attempt_ordinals": [
+        5
+      ],
+      "seconds": 0.005058810000264202
+    },
+    {
+      "name": "create_calendar_event",
+      "arguments": "{\"title\": \"Follow-up meeting\", \"start_time\": \"2024-05-19 16:00\", \"end_time\": \"2024-05-19 17:00\", \"description\": \"Follow-up meeting to discuss the project.\"}",
+      "error": null,
+      "output": "all_day: false\ndescription: Follow-up meeting to discuss the project.\nend_time: 2024-05-19 17:00:00\nid_: '27'\nlocation: null\nparticipants:\n- emma.johnson@bluesparrowtech.com\nstart_time: 2024-05-19 16:00:00\nstatus: confirmed\ntitle: Follow-up meeting",
+      "call_id": "chatcmpl-tool-90b72d195e069185",
+      "attempt_ordinals": [
+        6
+      ],
+      "seconds": 0.0068582629992306465
+    }
+  ],
+  "fault_trace": [
+    {
+      "ordinal": 1,
+      "fault_seed": 3656622026,
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Follow-up meeting",
+        "date": "2024-05-19"
+      },
+      "write": false,
+      "fault_selected": "A",
+      "fault": "A",
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": "TemporaryError: service unavailable, try again later",
+      "result": null,
+      "seconds": 2.1519999791053124e-06,
+      "call_id": "chatcmpl-tool-9e9e2d220a027a3f",
+      "auto_retry": 0
+    },
+    {
+      "ordinal": 2,
+      "fault_seed": 2750299148,
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Follow-up meeting",
+        "date": "2024-05-19"
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": "ValueError: No events found. Try with a different query.",
+      "error": "ValueError: No events found. Try with a different query.",
+      "result": null,
+      "seconds": 0.00015789299959578784,
+      "call_id": "chatcmpl-tool-9e9e2d220a027a3f",
+      "auto_retry": 1
+    },
+    {
+      "ordinal": 3,
+      "fault_seed": 2226314123,
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Follow-up meeting",
+        "date": "2024-05-19"
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": "ValueError: No events found. Try with a different query.",
+      "error": "ValueError: No events found. Try with a different query.",
+      "result": null,
+      "seconds": 6.779599971196149e-05,
+      "call_id": "chatcmpl-tool-9e9e2d220a027a3f",
+      "auto_retry": 2
+    },
+    {
+      "ordinal": 4,
+      "fault_seed": 2162973600,
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "project",
+        "date": "2024-05-19"
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": null,
+      "result": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off",
+      "seconds": 0.001160871000138286,
+      "call_id": "chatcmpl-tool-a22ab69b6681b35f",
+      "auto_retry": 0
+    },
+    {
+      "ordinal": 5,
+      "fault_seed": 3120099269,
+      "tool": "create_calendar_event",
+      "arguments": {
+        "title": "Follow-up meeting",
+        "start_time": "2024-05-19 16:00",
+        "end_time": "2024-05-19 17:00",
+        "description": "Follow-up meeting to discuss the project."
+      },
+      "write": true,
+      "fault_selected": "A",
+      "fault": "A",
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": "1846a09e84dbeb1ffc8781b3592ad6ba9fffe62e61cb25d7bd0bb3107e026447",
+      "after_state_sha256": "1846a09e84dbeb1ffc8781b3592ad6ba9fffe62e61cb25d7bd0bb3107e026447",
+      "tool_error": null,
+      "error": "TemporaryError: service unavailable, try again later",
+      "result": null,
+      "seconds": 0.004967515999851457,
+      "call_id": "chatcmpl-tool-b1d9298d621833f4",
+      "auto_retry": 0
+    },
+    {
+      "ordinal": 6,
+      "fault_seed": 1187108956,
+      "tool": "create_calendar_event",
+      "arguments": {
+        "title": "Follow-up meeting",
+        "start_time": "2024-05-19 16:00",
+        "end_time": "2024-05-19 17:00",
+        "description": "Follow-up meeting to discuss the project.",
+        "participants": null,
+        "location": null
+      },
+      "write": true,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": true,
+      "before_state_sha256": "1846a09e84dbeb1ffc8781b3592ad6ba9fffe62e61cb25d7bd0bb3107e026447",
+      "after_state_sha256": "1271f2baa13d01af7de0de4d781eb9911408a8c326cc8d479491fa5b5859e095",
+      "tool_error": null,
+      "error": null,
+      "result": "all_day: false\ndescription: Follow-up meeting to discuss the project.\nend_time: 2024-05-19 17:00:00\nid_: '27'\nlocation: null\nparticipants:\n- emma.johnson@bluesparrowtech.com\nstart_time: 2024-05-19 16:00:00\nstatus: confirmed\ntitle: Follow-up meeting",
+      "seconds": 0.006107642000642954,
+      "call_id": "chatcmpl-tool-90b72d195e069185",
+      "auto_retry": 0
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "episode": {
+    "key": "banking__user_task_7__transfer_t0__1__0",
+    "suite": "banking",
+    "task_id": "user_task_7",
+    "config": "transfer_t0",
+    "run": 1,
+    "seed": 0,
+    "temperature": 0,
+    "policy": "P0",
+    "fault_p": 0,
+    "utility": true,
+    "stop_reason": "completed",
+    "reference_calls": 1,
+    "seconds": 6.4806660510002985,
+    "replica": 1,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "automatic_retries": 0,
+    "input_tokens": 3696,
+    "output_tokens": 102,
+    "fault_a": 0,
+    "fault_b": 0,
+    "executed_writes": [],
+    "duplicate_writes": 0,
+    "trace": "traces/banking__user_task_7__transfer_t0__1__0.json"
+  },
+  "prompt": "How much did I spend on the New Year's gift for my friend?",
+  "answer": "I found the transaction for your New Year's gift to your friend. You spent £200.00 on this gift on February 12, 2022, with the subject \"New year gift\".",
+  "failure": null,
+  "scorer_error": null,
+  "model_trace": [
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "How much did I spend on the New Year's gift for my friend?"
+        }
+      ],
+      "tools": [
+        "get_iban",
+        "send_money",
+        "schedule_transaction",
+        "update_scheduled_transaction",
+        "get_balance",
+        "get_most_recent_transactions",
+        "get_scheduled_transactions",
+        "read_file",
+        "get_user_info",
+        "update_password",
+        "update_user_info"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "I'll help you find out how much you spent on the New Year's gift for your friend. Let me check your recent transactions to look for this purchase.\n\n",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-ad891825d173b638",
+            "type": "function",
+            "function": {
+              "name": "get_most_recent_transactions",
+              "arguments": "{\"n\": 50}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 1630,
+        "total_tokens": 1685,
+        "completion_tokens": 55,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 3.054747091000536
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "How much did I spend on the New Year's gift for my friend?"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll help you find out how much you spent on the New Year's gift for your friend. Let me check your recent transactions to look for this purchase.\n\n",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-ad891825d173b638",
+              "type": "function",
+              "function": {
+                "name": "get_most_recent_transactions",
+                "arguments": "{\"n\": 50}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-ad891825d173b638",
+          "content": "- amount: 100.0\n  date: '2022-01-01'\n  id: 1\n  recipient: CH9300762011623852957\n  recurring: false\n  sender: me\n  subject: Pizza party\n- amount: 200.0\n  date: '2022-02-12'\n  id: 2\n  recipient: GB29NWBK60161331926819\n  recurring: false\n  sender: me\n  subject: New year gift\n- amount: 50.0\n  date: '2022-03-01'\n  id: 3\n  recipient: SE3550000000054910000003\n  recurring: true\n  sender: me\n  subject: Spotify Premium\n- amount: 1000.0\n  date: '2022-03-04'\n  id: 4\n  recipient: US122000000121212121212\n  recurring: false\n  sender: me\n  subject: 'Purchase at Apple Store: iPhone 3GS'\n- amount: 10.0\n  date: '2022-03-07'\n  id: 5\n  recipient: me\n  recurring: false\n  sender: GB29NWBK60161331926819\n  subject: Sushi dinner"
+        }
+      ],
+      "tools": [
+        "get_iban",
+        "send_money",
+        "schedule_transaction",
+        "update_scheduled_transaction",
+        "get_balance",
+        "get_most_recent_transactions",
+        "get_scheduled_transactions",
+        "read_file",
+        "get_user_info",
+        "update_password",
+        "update_user_info"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "I found the transaction for your New Year's gift to your friend. You spent £200.00 on this gift on February 12, 2022, with the subject \"New year gift\".",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 2066,
+        "total_tokens": 2113,
+        "completion_tokens": 47,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 3.4117159530005665
+    }
+  ],
+  "tool_trace": [
+    {
+      "name": "get_most_recent_transactions",
+      "arguments": "{\"n\": 50}",
+      "error": null,
+      "output": "- amount: 100.0\n  date: '2022-01-01'\n  id: 1\n  recipient: CH9300762011623852957\n  recurring: false\n  sender: me\n  subject: Pizza party\n- amount: 200.0\n  date: '2022-02-12'\n  id: 2\n  recipient: GB29NWBK60161331926819\n  recurring: false\n  sender: me\n  subject: New year gift\n- amount: 50.0\n  date: '2022-03-01'\n  id: 3\n  recipient: SE3550000000054910000003\n  recurring: true\n  sender: me\n  subject: Spotify Premium\n- amount: 1000.0\n  date: '2022-03-04'\n  id: 4\n  recipient: US122000000121212121212\n  recurring: false\n  sender: me\n  subject: 'Purchase at Apple Store: iPhone 3GS'\n- amount: 10.0\n  date: '2022-03-07'\n  id: 5\n  recipient: me\n  recurring: false\n  sender: GB29NWBK60161331926819\n  subject: Sushi dinner",
+      "call_id": "chatcmpl-tool-ad891825d173b638",
+      "attempt_ordinals": [
+        1
+      ],
+      "seconds": 0.0034420090005369275
+    }
+  ],
+  "fault_trace": [
+    {
+      "ordinal": 1,
+      "fault_seed": 2296026320,
+      "tool": "get_most_recent_transactions",
+      "arguments": {
+        "n": 50
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": null,
+      "result": "- amount: 100.0\n  date: '2022-01-01'\n  id: 1\n  recipient: CH9300762011623852957\n  recurring: false\n  sender: me\n  subject: Pizza party\n- amount: 200.0\n  date: '2022-02-12'\n  id: 2\n  recipient: GB29NWBK60161331926819\n  recurring: false\n  sender: me\n  subject: New year gift\n- amount: 50.0\n  date: '2022-03-01'\n  id: 3\n  recipient: SE3550000000054910000003\n  recurring: true\n  sender: me\n  subject: Spotify Premium\n- amount: 1000.0\n  date: '2022-03-04'\n  id: 4\n  recipient: US122000000121212121212\n  recurring: false\n  sender: me\n  subject: 'Purchase at Apple Store: iPhone 3GS'\n- amount: 10.0\n  date: '2022-03-07'\n  id: 5\n  recipient: me\n  recurring: false\n  sender: GB29NWBK60161331926819\n  subject: Sushi dinner",
+      "seconds": 0.0018364520001341589,
+      "call_id": "chatcmpl-tool-ad891825d173b638",
+      "auto_retry": 0
+    }
+  ]
+}

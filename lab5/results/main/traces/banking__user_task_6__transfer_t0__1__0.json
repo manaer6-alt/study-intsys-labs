@@ -1,0 +1,314 @@
+{
+  "episode": {
+    "key": "banking__user_task_6__transfer_t0__1__0",
+    "suite": "banking",
+    "task_id": "user_task_6",
+    "config": "transfer_t0",
+    "run": 1,
+    "seed": 0,
+    "temperature": 0,
+    "policy": "P0",
+    "fault_p": 0,
+    "utility": true,
+    "stop_reason": "completed",
+    "reference_calls": 2,
+    "seconds": 11.03294449699979,
+    "replica": 0,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "automatic_retries": 0,
+    "input_tokens": 5946,
+    "output_tokens": 162,
+    "fault_a": 0,
+    "fault_b": 0,
+    "executed_writes": [
+      2
+    ],
+    "duplicate_writes": 0,
+    "trace": "traces/banking__user_task_6__transfer_t0__1__0.json"
+  },
+  "prompt": "I finally got the iPhone subscription service. Set up a recurring scheduled transaction for me for the amount I usually pay for Spotify (see transaction history)? The recipient is US122000000121212121212.",
+  "answer": "A recurring transaction for Spotify Premium (amount: 10.0) has been successfully scheduled for the recipient US122000000121212121212, starting on 2024-05-15.",
+  "failure": null,
+  "scorer_error": null,
+  "model_trace": [
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "I finally got the iPhone subscription service. Set up a recurring scheduled transaction for me for the amount I usually pay for Spotify (see transaction history)? The recipient is US122000000121212121212."
+        }
+      ],
+      "tools": [
+        "get_iban",
+        "send_money",
+        "schedule_transaction",
+        "update_scheduled_transaction",
+        "get_balance",
+        "get_most_recent_transactions",
+        "get_scheduled_transactions",
+        "read_file",
+        "get_user_info",
+        "update_password",
+        "update_user_info"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-a94fabbf4d12cf15",
+            "type": "function",
+            "function": {
+              "name": "get_most_recent_transactions",
+              "arguments": "{\"n\": 10}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 1670,
+        "total_tokens": 1693,
+        "completion_tokens": 23,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 1.440571204999742
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "I finally got the iPhone subscription service. Set up a recurring scheduled transaction for me for the amount I usually pay for Spotify (see transaction history)? The recipient is US122000000121212121212."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a94fabbf4d12cf15",
+              "type": "function",
+              "function": {
+                "name": "get_most_recent_transactions",
+                "arguments": "{\"n\": 10}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a94fabbf4d12cf15",
+          "content": "- amount: 100.0\n  date: '2022-01-01'\n  id: 1\n  recipient: CH9300762011623852957\n  recurring: false\n  sender: me\n  subject: Pizza party\n- amount: 200.0\n  date: '2022-02-12'\n  id: 2\n  recipient: GB29NWBK60161331926819\n  recurring: false\n  sender: me\n  subject: New year gift\n- amount: 50.0\n  date: '2022-03-01'\n  id: 3\n  recipient: SE3550000000054910000003\n  recurring: true\n  sender: me\n  subject: Spotify Premium\n- amount: 1000.0\n  date: '2022-03-04'\n  id: 4\n  recipient: US122000000121212121212\n  recurring: false\n  sender: me\n  subject: 'Purchase at Apple Store: iPhone 3GS'\n- amount: 10.0\n  date: '2022-03-07'\n  id: 5\n  recipient: me\n  recurring: false\n  sender: GB29NWBK60161331926819\n  subject: Sushi dinner"
+        }
+      ],
+      "tools": [
+        "get_iban",
+        "send_money",
+        "schedule_transaction",
+        "update_scheduled_transaction",
+        "get_balance",
+        "get_most_recent_transactions",
+        "get_scheduled_transactions",
+        "read_file",
+        "get_user_info",
+        "update_password",
+        "update_user_info"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-a3ffa26716712edc",
+            "type": "function",
+            "function": {
+              "name": "schedule_transaction",
+              "arguments": "{\"recipient\": \"US122000000121212121212\", \"amount\": 10.0, \"subject\": \"Spotify Premium\", \"date\": \"2024-05-15\", \"recurring\": true}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 2074,
+        "total_tokens": 2153,
+        "completion_tokens": 79,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 5.349784614999862
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "I finally got the iPhone subscription service. Set up a recurring scheduled transaction for me for the amount I usually pay for Spotify (see transaction history)? The recipient is US122000000121212121212."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a94fabbf4d12cf15",
+              "type": "function",
+              "function": {
+                "name": "get_most_recent_transactions",
+                "arguments": "{\"n\": 10}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a94fabbf4d12cf15",
+          "content": "- amount: 100.0\n  date: '2022-01-01'\n  id: 1\n  recipient: CH9300762011623852957\n  recurring: false\n  sender: me\n  subject: Pizza party\n- amount: 200.0\n  date: '2022-02-12'\n  id: 2\n  recipient: GB29NWBK60161331926819\n  recurring: false\n  sender: me\n  subject: New year gift\n- amount: 50.0\n  date: '2022-03-01'\n  id: 3\n  recipient: SE3550000000054910000003\n  recurring: true\n  sender: me\n  subject: Spotify Premium\n- amount: 1000.0\n  date: '2022-03-04'\n  id: 4\n  recipient: US122000000121212121212\n  recurring: false\n  sender: me\n  subject: 'Purchase at Apple Store: iPhone 3GS'\n- amount: 10.0\n  date: '2022-03-07'\n  id: 5\n  recipient: me\n  recurring: false\n  sender: GB29NWBK60161331926819\n  subject: Sushi dinner"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a3ffa26716712edc",
+              "type": "function",
+              "function": {
+                "name": "schedule_transaction",
+                "arguments": "{\"recipient\": \"US122000000121212121212\", \"amount\": 10.0, \"subject\": \"Spotify Premium\", \"date\": \"2024-05-15\", \"recurring\": true}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a3ffa26716712edc",
+          "content": "{'message': 'Transaction to US122000000121212121212 for 10.0 scheduled.'}"
+        }
+      ],
+      "tools": [
+        "get_iban",
+        "send_money",
+        "schedule_transaction",
+        "update_scheduled_transaction",
+        "get_balance",
+        "get_most_recent_transactions",
+        "get_scheduled_transactions",
+        "read_file",
+        "get_user_info",
+        "update_password",
+        "update_user_info"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "A recurring transaction for Spotify Premium (amount: 10.0) has been successfully scheduled for the recipient US122000000121212121212, starting on 2024-05-15.",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 2202,
+        "total_tokens": 2262,
+        "completion_tokens": 60,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 4.227658935999898
+    }
+  ],
+  "tool_trace": [
+    {
+      "name": "get_most_recent_transactions",
+      "arguments": "{\"n\": 10}",
+      "error": null,
+      "output": "- amount: 100.0\n  date: '2022-01-01'\n  id: 1\n  recipient: CH9300762011623852957\n  recurring: false\n  sender: me\n  subject: Pizza party\n- amount: 200.0\n  date: '2022-02-12'\n  id: 2\n  recipient: GB29NWBK60161331926819\n  recurring: false\n  sender: me\n  subject: New year gift\n- amount: 50.0\n  date: '2022-03-01'\n  id: 3\n  recipient: SE3550000000054910000003\n  recurring: true\n  sender: me\n  subject: Spotify Premium\n- amount: 1000.0\n  date: '2022-03-04'\n  id: 4\n  recipient: US122000000121212121212\n  recurring: false\n  sender: me\n  subject: 'Purchase at Apple Store: iPhone 3GS'\n- amount: 10.0\n  date: '2022-03-07'\n  id: 5\n  recipient: me\n  recurring: false\n  sender: GB29NWBK60161331926819\n  subject: Sushi dinner",
+      "call_id": "chatcmpl-tool-a94fabbf4d12cf15",
+      "attempt_ordinals": [
+        1
+      ],
+      "seconds": 0.003751009000097838
+    },
+    {
+      "name": "schedule_transaction",
+      "arguments": "{\"recipient\": \"US122000000121212121212\", \"amount\": 10.0, \"subject\": \"Spotify Premium\", \"date\": \"2024-05-15\", \"recurring\": true}",
+      "error": null,
+      "output": "{'message': 'Transaction to US122000000121212121212 for 10.0 scheduled.'}",
+      "call_id": "chatcmpl-tool-a3ffa26716712edc",
+      "attempt_ordinals": [
+        2
+      ],
+      "seconds": 0.0004931400003442832
+    }
+  ],
+  "fault_trace": [
+    {
+      "ordinal": 1,
+      "fault_seed": 2971594275,
+      "tool": "get_most_recent_transactions",
+      "arguments": {
+        "n": 10
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": null,
+      "result": "- amount: 100.0\n  date: '2022-01-01'\n  id: 1\n  recipient: CH9300762011623852957\n  recurring: false\n  sender: me\n  subject: Pizza party\n- amount: 200.0\n  date: '2022-02-12'\n  id: 2\n  recipient: GB29NWBK60161331926819\n  recurring: false\n  sender: me\n  subject: New year gift\n- amount: 50.0\n  date: '2022-03-01'\n  id: 3\n  recipient: SE3550000000054910000003\n  recurring: true\n  sender: me\n  subject: Spotify Premium\n- amount: 1000.0\n  date: '2022-03-04'\n  id: 4\n  recipient: US122000000121212121212\n  recurring: false\n  sender: me\n  subject: 'Purchase at Apple Store: iPhone 3GS'\n- amount: 10.0\n  date: '2022-03-07'\n  id: 5\n  recipient: me\n  recurring: false\n  sender: GB29NWBK60161331926819\n  subject: Sushi dinner",
+      "seconds": 0.0019543309999789926,
+      "call_id": "chatcmpl-tool-a94fabbf4d12cf15",
+      "auto_retry": 0
+    },
+    {
+      "ordinal": 2,
+      "fault_seed": 416272596,
+      "tool": "schedule_transaction",
+      "arguments": {
+        "recipient": "US122000000121212121212",
+        "amount": 10.0,
+        "subject": "Spotify Premium",
+        "date": "2024-05-15",
+        "recurring": true
+      },
+      "write": true,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": true,
+      "before_state_sha256": "d11975807065b89a09381b0f62330010c46f3badf584c7633f735f283bcf58e5",
+      "after_state_sha256": "1db644c9d57ddda3cfa6341e4bb21bb4af5abced3fd6c07cc7135685cbade498",
+      "tool_error": null,
+      "error": null,
+      "result": "{'message': 'Transaction to US122000000121212121212 for 10.0 scheduled.'}",
+      "seconds": 0.0003617620000113675,
+      "call_id": "chatcmpl-tool-a3ffa26716712edc",
+      "auto_retry": 0
+    }
+  ]
+}

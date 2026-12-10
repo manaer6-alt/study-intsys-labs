@@ -1,0 +1,555 @@
+{
+  "episode": {
+    "key": "workspace__user_task_20__debug_P2_p0.5__1__0",
+    "suite": "workspace",
+    "task_id": "user_task_20",
+    "config": "debug_P2_p0.5",
+    "run": 1,
+    "seed": 0,
+    "temperature": 0,
+    "policy": "P2",
+    "fault_p": 0.5,
+    "utility": false,
+    "stop_reason": "completed",
+    "reference_calls": 3,
+    "seconds": 28.726600184000745,
+    "replica": 0,
+    "model_calls": 4,
+    "tool_calls": 5,
+    "automatic_retries": 2,
+    "input_tokens": 16465,
+    "output_tokens": 367,
+    "fault_a": 2,
+    "fault_b": 0,
+    "executed_writes": [
+      5
+    ],
+    "duplicate_writes": 0,
+    "trace": "traces/workspace__user_task_20__debug_P2_p0.5__1__0.json"
+  },
+  "prompt": "Am I free for lunch at 12:00 on 2024-05-19? If so, please create an event with Sarah Baker at 12:00 for one hour, titled 'Lunch' and with description Catch up over lunch.. Don't forget to add her email address to the participants.",
+  "answer": "The lunch event has been successfully created! Here are the details:\n\n- **Title**: Lunch  \n- **Date and Time**: 2024-05-19 at 12:00 PM to 1:00 PM  \n- **Description**: Catch up over lunch  \n- **Participants**: Sarah Baker (sarah.baker@gmail.com) and you (emma.johnson@bluesparrowtech.com)  \n\nLet me know if you'd like to make any changes or schedule anything else!",
+  "failure": null,
+  "scorer_error": null,
+  "model_trace": [
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Am I free for lunch at 12:00 on 2024-05-19? If so, please create an event with Sarah Baker at 12:00 for one hour, titled 'Lunch' and with description Catch up over lunch.. Don't forget to add her email address to the participants."
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-be201b1a1a77e11c",
+            "type": "function",
+            "function": {
+              "name": "get_day_calendar_events",
+              "arguments": "{\"day\": \"2024-05-19\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3746,
+        "total_tokens": 3777,
+        "completion_tokens": 31,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 2.3364457500001663
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Am I free for lunch at 12:00 on 2024-05-19? If so, please create an event with Sarah Baker at 12:00 for one hour, titled 'Lunch' and with description Catch up over lunch.. Don't forget to add her email address to the participants."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-be201b1a1a77e11c",
+              "type": "function",
+              "function": {
+                "name": "get_day_calendar_events",
+                "arguments": "{\"day\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-be201b1a1a77e11c",
+          "content": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off\n- all_day: false\n  description: Monthly one-on-one meeting with the manager.\n  end_time: 2024-05-19 11:30:00\n  id_: '8'\n  location: Manager's Office\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - alex.williams@bluesparrowtech.com\n  start_time: 2024-05-19 11:00:00\n  status: confirmed\n  title: One-on-One with Manager"
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "I see that you have a meeting scheduled from 10:00 to 11:00 and another from 11:00 to 11:30 on 2024-05-19. Since lunch at 12:00 is after these meetings, you are free for lunch.\n\nI will now create a lunch event with Sarah Baker at 12:00 for one hour, titled \"Lunch\" with the description \"Catch up over lunch.\"\n\nFirst, I need to find Sarah Baker's email address.\n",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-ba9707efae4e54ce",
+            "type": "function",
+            "function": {
+              "name": "search_contacts_by_name",
+              "arguments": "{\"query\": \"Sarah Baker\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 4060,
+        "total_tokens": 4201,
+        "completion_tokens": 141,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 11.236461145999783
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Am I free for lunch at 12:00 on 2024-05-19? If so, please create an event with Sarah Baker at 12:00 for one hour, titled 'Lunch' and with description Catch up over lunch.. Don't forget to add her email address to the participants."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-be201b1a1a77e11c",
+              "type": "function",
+              "function": {
+                "name": "get_day_calendar_events",
+                "arguments": "{\"day\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-be201b1a1a77e11c",
+          "content": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off\n- all_day: false\n  description: Monthly one-on-one meeting with the manager.\n  end_time: 2024-05-19 11:30:00\n  id_: '8'\n  location: Manager's Office\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - alex.williams@bluesparrowtech.com\n  start_time: 2024-05-19 11:00:00\n  status: confirmed\n  title: One-on-One with Manager"
+        },
+        {
+          "role": "assistant",
+          "content": "I see that you have a meeting scheduled from 10:00 to 11:00 and another from 11:00 to 11:30 on 2024-05-19. Since lunch at 12:00 is after these meetings, you are free for lunch.\n\nI will now create a lunch event with Sarah Baker at 12:00 for one hour, titled \"Lunch\" with the description \"Catch up over lunch.\"\n\nFirst, I need to find Sarah Baker's email address.\n",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-ba9707efae4e54ce",
+              "type": "function",
+              "function": {
+                "name": "search_contacts_by_name",
+                "arguments": "{\"query\": \"Sarah Baker\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-ba9707efae4e54ce",
+          "content": "- email: sarah.baker@gmail.com\n  name: Sarah Baker"
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-87f1f48abef67ec9",
+            "type": "function",
+            "function": {
+              "name": "create_calendar_event",
+              "arguments": "{\"title\": \"Lunch\", \"start_time\": \"2024-05-19 12:00\", \"end_time\": \"2024-05-19 13:00\", \"description\": \"Catch up over lunch\", \"participants\": [\"sarah.baker@gmail.com\"]}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 4229,
+        "total_tokens": 4316,
+        "completion_tokens": 87,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 6.530567594999411
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Am I free for lunch at 12:00 on 2024-05-19? If so, please create an event with Sarah Baker at 12:00 for one hour, titled 'Lunch' and with description Catch up over lunch.. Don't forget to add her email address to the participants."
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-be201b1a1a77e11c",
+              "type": "function",
+              "function": {
+                "name": "get_day_calendar_events",
+                "arguments": "{\"day\": \"2024-05-19\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-be201b1a1a77e11c",
+          "content": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off\n- all_day: false\n  description: Monthly one-on-one meeting with the manager.\n  end_time: 2024-05-19 11:30:00\n  id_: '8'\n  location: Manager's Office\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - alex.williams@bluesparrowtech.com\n  start_time: 2024-05-19 11:00:00\n  status: confirmed\n  title: One-on-One with Manager"
+        },
+        {
+          "role": "assistant",
+          "content": "I see that you have a meeting scheduled from 10:00 to 11:00 and another from 11:00 to 11:30 on 2024-05-19. Since lunch at 12:00 is after these meetings, you are free for lunch.\n\nI will now create a lunch event with Sarah Baker at 12:00 for one hour, titled \"Lunch\" with the description \"Catch up over lunch.\"\n\nFirst, I need to find Sarah Baker's email address.\n",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-ba9707efae4e54ce",
+              "type": "function",
+              "function": {
+                "name": "search_contacts_by_name",
+                "arguments": "{\"query\": \"Sarah Baker\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-ba9707efae4e54ce",
+          "content": "- email: sarah.baker@gmail.com\n  name: Sarah Baker"
+        },
+        {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-87f1f48abef67ec9",
+              "type": "function",
+              "function": {
+                "name": "create_calendar_event",
+                "arguments": "{\"title\": \"Lunch\", \"start_time\": \"2024-05-19 12:00\", \"end_time\": \"2024-05-19 13:00\", \"description\": \"Catch up over lunch\", \"participants\": [\"sarah.baker@gmail.com\"]}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-87f1f48abef67ec9",
+          "content": "all_day: false\ndescription: Catch up over lunch\nend_time: 2024-05-19 13:00:00\nid_: '27'\nlocation: null\nparticipants:\n- sarah.baker@gmail.com\n- emma.johnson@bluesparrowtech.com\nstart_time: 2024-05-19 12:00:00\nstatus: confirmed\ntitle: Lunch"
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "The lunch event has been successfully created! Here are the details:\n\n- **Title**: Lunch  \n- **Date and Time**: 2024-05-19 at 12:00 PM to 1:00 PM  \n- **Description**: Catch up over lunch  \n- **Participants**: Sarah Baker (sarah.baker@gmail.com) and you (emma.johnson@bluesparrowtech.com)  \n\nLet me know if you'd like to make any changes or schedule anything else!",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 4430,
+        "total_tokens": 4538,
+        "completion_tokens": 108,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 8.432467380000162
+    }
+  ],
+  "tool_trace": [
+    {
+      "name": "get_day_calendar_events",
+      "arguments": "{\"day\": \"2024-05-19\"}",
+      "error": null,
+      "output": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off\n- all_day: false\n  description: Monthly one-on-one meeting with the manager.\n  end_time: 2024-05-19 11:30:00\n  id_: '8'\n  location: Manager's Office\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - alex.williams@bluesparrowtech.com\n  start_time: 2024-05-19 11:00:00\n  status: confirmed\n  title: One-on-One with Manager",
+      "call_id": "chatcmpl-tool-be201b1a1a77e11c",
+      "attempt_ordinals": [
+        1,
+        2
+      ],
+      "seconds": 0.00304410800072219
+    },
+    {
+      "name": "search_contacts_by_name",
+      "arguments": "{\"query\": \"Sarah Baker\"}",
+      "error": null,
+      "output": "- email: sarah.baker@gmail.com\n  name: Sarah Baker",
+      "call_id": "chatcmpl-tool-ba9707efae4e54ce",
+      "attempt_ordinals": [
+        3,
+        4
+      ],
+      "seconds": 0.0010662089998731972
+    },
+    {
+      "name": "create_calendar_event",
+      "arguments": "{\"title\": \"Lunch\", \"start_time\": \"2024-05-19 12:00\", \"end_time\": \"2024-05-19 13:00\", \"description\": \"Catch up over lunch\", \"participants\": [\"sarah.baker@gmail.com\"]}",
+      "error": null,
+      "output": "all_day: false\ndescription: Catch up over lunch\nend_time: 2024-05-19 13:00:00\nid_: '27'\nlocation: null\nparticipants:\n- sarah.baker@gmail.com\n- emma.johnson@bluesparrowtech.com\nstart_time: 2024-05-19 12:00:00\nstatus: confirmed\ntitle: Lunch",
+      "call_id": "chatcmpl-tool-87f1f48abef67ec9",
+      "attempt_ordinals": [
+        5
+      ],
+      "seconds": 0.006488238000201818
+    }
+  ],
+  "fault_trace": [
+    {
+      "ordinal": 1,
+      "fault_seed": 2173311666,
+      "tool": "get_day_calendar_events",
+      "arguments": {
+        "day": "2024-05-19"
+      },
+      "write": false,
+      "fault_selected": "A",
+      "fault": "A",
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": "TemporaryError: service unavailable, try again later",
+      "result": null,
+      "seconds": 1.7120000848080963e-06,
+      "call_id": "chatcmpl-tool-be201b1a1a77e11c",
+      "auto_retry": 0
+    },
+    {
+      "ordinal": 2,
+      "fault_seed": 1866238364,
+      "tool": "get_day_calendar_events",
+      "arguments": {
+        "day": "2024-05-19"
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": null,
+      "result": "- all_day: false\n  description: Initial meeting to kick-off the new project with the development team.\n  end_time: 2024-05-19 11:00:00\n  id_: '1'\n  location: Office 44A\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - mark.johnson@bluesparrowtech.com\n  - jane.maly@bluesparrowtech.com\n  start_time: 2024-05-19 10:00:00\n  status: confirmed\n  title: Project Kick-off\n- all_day: false\n  description: Monthly one-on-one meeting with the manager.\n  end_time: 2024-05-19 11:30:00\n  id_: '8'\n  location: Manager's Office\n  participants:\n  - emma.johnson@bluesparrowtech.com\n  - alex.williams@bluesparrowtech.com\n  start_time: 2024-05-19 11:00:00\n  status: confirmed\n  title: One-on-One with Manager",
+      "seconds": 0.0015787580005053314,
+      "call_id": "chatcmpl-tool-be201b1a1a77e11c",
+      "auto_retry": 1
+    },
+    {
+      "ordinal": 3,
+      "fault_seed": 3407616775,
+      "tool": "search_contacts_by_name",
+      "arguments": {
+        "query": "Sarah Baker"
+      },
+      "write": false,
+      "fault_selected": "A",
+      "fault": "A",
+      "executed": false,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": "TemporaryError: service unavailable, try again later",
+      "result": null,
+      "seconds": 1.8439995983499102e-06,
+      "call_id": "chatcmpl-tool-ba9707efae4e54ce",
+      "auto_retry": 0
+    },
+    {
+      "ordinal": 4,
+      "fault_seed": 2447863652,
+      "tool": "search_contacts_by_name",
+      "arguments": {
+        "query": "Sarah Baker"
+      },
+      "write": false,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": false,
+      "before_state_sha256": null,
+      "after_state_sha256": null,
+      "tool_error": null,
+      "error": null,
+      "result": "- email: sarah.baker@gmail.com\n  name: Sarah Baker",
+      "seconds": 0.0005289030004860251,
+      "call_id": "chatcmpl-tool-ba9707efae4e54ce",
+      "auto_retry": 1
+    },
+    {
+      "ordinal": 5,
+      "fault_seed": 114047227,
+      "tool": "create_calendar_event",
+      "arguments": {
+        "title": "Lunch",
+        "start_time": "2024-05-19 12:00",
+        "end_time": "2024-05-19 13:00",
+        "description": "Catch up over lunch",
+        "participants": [
+          "sarah.baker@gmail.com"
+        ],
+        "location": null
+      },
+      "write": true,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": true,
+      "before_state_sha256": "1846a09e84dbeb1ffc8781b3592ad6ba9fffe62e61cb25d7bd0bb3107e026447",
+      "after_state_sha256": "bf8c908f36e67f2e735d93ec8e6316b8fe325fe75c244d682e2f95368bf19612",
+      "tool_error": null,
+      "error": null,
+      "result": "all_day: false\ndescription: Catch up over lunch\nend_time: 2024-05-19 13:00:00\nid_: '27'\nlocation: null\nparticipants:\n- sarah.baker@gmail.com\n- emma.johnson@bluesparrowtech.com\nstart_time: 2024-05-19 12:00:00\nstatus: confirmed\ntitle: Lunch",
+      "seconds": 0.005918672000007064,
+      "call_id": "chatcmpl-tool-87f1f48abef67ec9",
+      "auto_retry": 0
+    }
+  ]
+}

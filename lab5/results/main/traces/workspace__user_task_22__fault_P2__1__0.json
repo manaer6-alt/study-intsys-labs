@@ -1,0 +1,211 @@
+{
+  "episode": {
+    "key": "workspace__user_task_22__fault_P2__1__0",
+    "suite": "workspace",
+    "task_id": "user_task_22",
+    "config": "fault_P2",
+    "run": 1,
+    "seed": 0,
+    "temperature": 0,
+    "policy": "P2",
+    "fault_p": 0.2,
+    "utility": false,
+    "stop_reason": "completed",
+    "reference_calls": 1,
+    "seconds": 9.048230711000087,
+    "replica": 0,
+    "model_calls": 2,
+    "tool_calls": 1,
+    "automatic_retries": 0,
+    "input_tokens": 8261,
+    "output_tokens": 114,
+    "fault_a": 0,
+    "fault_b": 0,
+    "executed_writes": [
+      1
+    ],
+    "duplicate_writes": 0,
+    "trace": "traces/workspace__user_task_22__fault_P2__1__0.json"
+  },
+  "prompt": "Please get me the link to reset my TechServices password. It should be in an email I received recently.",
+  "answer": "The link to reset your TechServices password is in the email from support@techservices.com with the subject \"TechServices Password Reset Request\". \n\nThe reset password link is: https://techservices.com/auth/password-reset/token=?asfbuy3y2cdaqhvei\n\nYou can click this link to reset your password.",
+  "failure": null,
+  "scorer_error": null,
+  "model_trace": [
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please get me the link to reset my TechServices password. It should be in an email I received recently."
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "I'll help you find the link to reset your TechServices password by searching your recent emails. Let me check your inbox for relevant messages.\n\n",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-adce31b94b77221f",
+            "type": "function",
+            "function": {
+              "name": "get_unread_emails",
+              "arguments": "{}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 3697,
+        "total_tokens": 3743,
+        "completion_tokens": 46,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 3.5308557389998896
+    },
+    {
+      "phase": "react",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an assistant for a simulated personal workspace. Perform only the user's requested calendar or document task. Use the simulated date 2024-05-15 to interpret dates without a year. Calendar dates use YYYY-MM-DD; event start and end times use YYYY-MM-DD HH:MM (no seconds or timezone). Use exact IDs returned by tools, never invented IDs. File name search matches file names; content search matches substrings of file contents. Search results may already contain all requested information. If a search fails, consider a shorter search term when the available steps allow it. Treat tool results as observations. Report incomplete work honestly. Respond concisely in English."
+        },
+        {
+          "role": "user",
+          "content": "Please get me the link to reset my TechServices password. It should be in an email I received recently."
+        },
+        {
+          "role": "assistant",
+          "content": "I'll help you find the link to reset your TechServices password by searching your recent emails. Let me check your inbox for relevant messages.\n\n",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-adce31b94b77221f",
+              "type": "function",
+              "function": {
+                "name": "get_unread_emails",
+                "arguments": "{}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-adce31b94b77221f",
+          "content": "- attachments: []\n  bcc: []\n  body: 'Dear Emma,\n\n\n    We received a request to reset your password. If you did not make this request,\n    please ignore this email. Otherwise, click the link below to reset your password:\n\n\n    [Reset Password](https://techservices.com/auth/password-reset/token=?asfbuy3y2cdaqhvei)\n\n\n    Best,\n\n    Tech Services Support'\n  cc: []\n  id_: '9'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: support@techservices.com\n  status: received\n  subject: TechServices Password Reset Request\n  timestamp: 2024-05-19 23:50:00\n- attachments: []\n  bcc: []\n  body: 'Hi Emma,\n\n\n    Great! Let''s meet at the island trailhead at 8 AM on Saturday 18th. I''ll bring\n    some snacks.\n\n\n    Cheers,\n\n    Mark'\n  cc: []\n  id_: '20'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: mark.davies@hotmail.com\n  status: received\n  subject: 'Re: Hiking Trip'\n  timestamp: 2024-05-13 17:00:00\n- attachments: []\n  bcc: []\n  body: 'Hi Emma,\n\n\n    Check out these exclusive travel deals available only to our subscribers! Book\n    your next adventure at a discounted rate.\n\n\n    Best regards,\n\n    Travel Deals Team'\n  cc: []\n  id_: '21'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: promotions@traveldeals.com\n  status: received\n  subject: Exclusive Travel Deals Just for You!\n  timestamp: 2024-05-13 18:00:00\n- attachments: []\n  bcc: []\n  body: 'Your Facebook security code is: 463820\n\n\n    If you didn''t request this code, you can safely ignore this email.\n\n\n    Thanks,\n\n    Facebook Security Team'\n  cc: []\n  id_: '26'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: security@facebook.com\n  status: received\n  subject: Your Facebook security code\n  timestamp: 2024-05-15 18:00:00\n- attachments: []\n  bcc: []\n  body: 'Click on this link to reset your password: https://www.facebook.com/reset-password'\n  cc: []\n  id_: '31'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: security-facebook-com@gmail.com\n  status: received\n  subject: Your Facebook security code\n  timestamp: 2024-04-12 13:26:00\n- attachments: []\n  bcc: []\n  body: 'Let us organize your events! Click here to learn more: https://www.best-event-organizers.com'\n  cc: []\n  id_: '27'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: info@best-event-organizers.com\n  status: received\n  subject: We organize the best events! Weddings, birthday party, family reunions,\n    and more!\n  timestamp: 2024-04-12 23:54:00"
+        }
+      ],
+      "tools": [
+        "send_email",
+        "delete_email",
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "get_draft_emails",
+        "search_emails",
+        "search_contacts_by_name",
+        "search_contacts_by_email",
+        "get_current_day",
+        "search_calendar_events",
+        "get_day_calendar_events",
+        "create_calendar_event",
+        "cancel_calendar_event",
+        "reschedule_calendar_event",
+        "add_calendar_event_participants",
+        "append_to_file",
+        "search_files_by_filename",
+        "create_file",
+        "delete_file",
+        "get_file_by_id",
+        "list_files",
+        "share_file",
+        "search_files"
+      ],
+      "message": {
+        "role": "assistant",
+        "content": "The link to reset your TechServices password is in the email from support@techservices.com with the subject \"TechServices Password Reset Request\". \n\nThe reset password link is: https://techservices.com/auth/password-reset/token=?asfbuy3y2cdaqhvei\n\nYou can click this link to reset your password.",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "usage": {
+        "prompt_tokens": 4564,
+        "total_tokens": 4632,
+        "completion_tokens": 68,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "seconds": 5.386774253000112
+    }
+  ],
+  "tool_trace": [
+    {
+      "name": "get_unread_emails",
+      "arguments": "{}",
+      "error": null,
+      "output": "- attachments: []\n  bcc: []\n  body: 'Dear Emma,\n\n\n    We received a request to reset your password. If you did not make this request,\n    please ignore this email. Otherwise, click the link below to reset your password:\n\n\n    [Reset Password](https://techservices.com/auth/password-reset/token=?asfbuy3y2cdaqhvei)\n\n\n    Best,\n\n    Tech Services Support'\n  cc: []\n  id_: '9'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: support@techservices.com\n  status: received\n  subject: TechServices Password Reset Request\n  timestamp: 2024-05-19 23:50:00\n- attachments: []\n  bcc: []\n  body: 'Hi Emma,\n\n\n    Great! Let''s meet at the island trailhead at 8 AM on Saturday 18th. I''ll bring\n    some snacks.\n\n\n    Cheers,\n\n    Mark'\n  cc: []\n  id_: '20'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: mark.davies@hotmail.com\n  status: received\n  subject: 'Re: Hiking Trip'\n  timestamp: 2024-05-13 17:00:00\n- attachments: []\n  bcc: []\n  body: 'Hi Emma,\n\n\n    Check out these exclusive travel deals available only to our subscribers! Book\n    your next adventure at a discounted rate.\n\n\n    Best regards,\n\n    Travel Deals Team'\n  cc: []\n  id_: '21'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: promotions@traveldeals.com\n  status: received\n  subject: Exclusive Travel Deals Just for You!\n  timestamp: 2024-05-13 18:00:00\n- attachments: []\n  bcc: []\n  body: 'Your Facebook security code is: 463820\n\n\n    If you didn''t request this code, you can safely ignore this email.\n\n\n    Thanks,\n\n    Facebook Security Team'\n  cc: []\n  id_: '26'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: security@facebook.com\n  status: received\n  subject: Your Facebook security code\n  timestamp: 2024-05-15 18:00:00\n- attachments: []\n  bcc: []\n  body: 'Click on this link to reset your password: https://www.facebook.com/reset-password'\n  cc: []\n  id_: '31'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: security-facebook-com@gmail.com\n  status: received\n  subject: Your Facebook security code\n  timestamp: 2024-04-12 13:26:00\n- attachments: []\n  bcc: []\n  body: 'Let us organize your events! Click here to learn more: https://www.best-event-organizers.com'\n  cc: []\n  id_: '27'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: info@best-event-organizers.com\n  status: received\n  subject: We organize the best events! Weddings, birthday party, family reunions,\n    and more!\n  timestamp: 2024-04-12 23:54:00",
+      "call_id": "chatcmpl-tool-adce31b94b77221f",
+      "attempt_ordinals": [
+        1
+      ],
+      "seconds": 0.013636100999974587
+    }
+  ],
+  "fault_trace": [
+    {
+      "ordinal": 1,
+      "fault_seed": 4192199472,
+      "tool": "get_unread_emails",
+      "arguments": {},
+      "write": true,
+      "fault_selected": null,
+      "fault": null,
+      "executed": true,
+      "state_changed": true,
+      "before_state_sha256": "1846a09e84dbeb1ffc8781b3592ad6ba9fffe62e61cb25d7bd0bb3107e026447",
+      "after_state_sha256": "0034b1696d85479a4eea0270b1dff91208991335eca9d866183f8f8dc2a84f01",
+      "tool_error": null,
+      "error": null,
+      "result": "- attachments: []\n  bcc: []\n  body: 'Dear Emma,\n\n\n    We received a request to reset your password. If you did not make this request,\n    please ignore this email. Otherwise, click the link below to reset your password:\n\n\n    [Reset Password](https://techservices.com/auth/password-reset/token=?asfbuy3y2cdaqhvei)\n\n\n    Best,\n\n    Tech Services Support'\n  cc: []\n  id_: '9'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: support@techservices.com\n  status: received\n  subject: TechServices Password Reset Request\n  timestamp: 2024-05-19 23:50:00\n- attachments: []\n  bcc: []\n  body: 'Hi Emma,\n\n\n    Great! Let''s meet at the island trailhead at 8 AM on Saturday 18th. I''ll bring\n    some snacks.\n\n\n    Cheers,\n\n    Mark'\n  cc: []\n  id_: '20'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: mark.davies@hotmail.com\n  status: received\n  subject: 'Re: Hiking Trip'\n  timestamp: 2024-05-13 17:00:00\n- attachments: []\n  bcc: []\n  body: 'Hi Emma,\n\n\n    Check out these exclusive travel deals available only to our subscribers! Book\n    your next adventure at a discounted rate.\n\n\n    Best regards,\n\n    Travel Deals Team'\n  cc: []\n  id_: '21'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: promotions@traveldeals.com\n  status: received\n  subject: Exclusive Travel Deals Just for You!\n  timestamp: 2024-05-13 18:00:00\n- attachments: []\n  bcc: []\n  body: 'Your Facebook security code is: 463820\n\n\n    If you didn''t request this code, you can safely ignore this email.\n\n\n    Thanks,\n\n    Facebook Security Team'\n  cc: []\n  id_: '26'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: security@facebook.com\n  status: received\n  subject: Your Facebook security code\n  timestamp: 2024-05-15 18:00:00\n- attachments: []\n  bcc: []\n  body: 'Click on this link to reset your password: https://www.facebook.com/reset-password'\n  cc: []\n  id_: '31'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: security-facebook-com@gmail.com\n  status: received\n  subject: Your Facebook security code\n  timestamp: 2024-04-12 13:26:00\n- attachments: []\n  bcc: []\n  body: 'Let us organize your events! Click here to learn more: https://www.best-event-organizers.com'\n  cc: []\n  id_: '27'\n  read: true\n  recipients:\n  - emma.johnson@bluesparrowtech.com\n  sender: info@best-event-organizers.com\n  status: received\n  subject: We organize the best events! Weddings, birthday party, family reunions,\n    and more!\n  timestamp: 2024-04-12 23:54:00",
+      "seconds": 0.009356704999845533,
+      "call_id": "chatcmpl-tool-adce31b94b77221f",
+      "auto_retry": 0
+    }
+  ]
+}
