@@ -4,6 +4,7 @@ import json
 import sys
 import time
 import urllib.error
+import urllib.request
 from pathlib import Path
 
 from agentdojo.functions_runtime import FunctionCall
@@ -13,12 +14,20 @@ from faults import apply_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "lab4"))
-from agent_debug import Agent, CONFIG as BASE, PROMPTS, LimitReached, post_json
+from agent_debug import Agent, CONFIG as BASE, PROMPTS, LimitReached
 
 CONFIG = json.loads((ROOT / "lab5" / "config.json").read_text(encoding="utf-8"))
 
 
-def model_client(temperature, seed):
+def model_client(temperature, seed, replica):
+    endpoint = f"http://127.0.0.1:{8000 + replica}"
+
+    def post_json(path, payload):
+        req = urllib.request.Request(endpoint + path, data=json.dumps(payload).encode(),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=CONFIG["http_timeout_seconds"]) as response:
+            return json.load(response)
+
     def request(messages, tools=None, schema=None):
         body = {"model": BASE["model"], "messages": messages, "temperature": temperature,
                 "top_p": 1, "seed": seed, "max_tokens": BASE["max_output_tokens"]}
@@ -36,11 +45,11 @@ def model_client(temperature, seed):
 class EvaluationAgent(Agent):
     name = "lab5-react"
 
-    def __init__(self, suite, task, condition, client=None):
+    def __init__(self, suite, task, condition, replica=0, client=None):
         self.suite = suite
         self.task = task
         self.policy = condition["policy"]
-        self.client = client if client is not None else model_client(condition["temperature"], condition["seed"])
+        self.client = client if client is not None else model_client(condition["temperature"], condition["seed"], replica)
         self.model_trace = []
         self.tool_trace = []
         self.answer = ""

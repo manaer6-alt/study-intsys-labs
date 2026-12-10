@@ -23,5 +23,9 @@
   "write_fault_b_share": 0.5,
   "max_retries": 2,
   "debug_fault_rates": [0.2, 0.5],
-  "workers": 4
+  "workers": 4,
+  "gpu_replicas": 2,
+  "max_sequences_per_replica": 2,
+  "prefix_caching": true,
+  "http_timeout_seconds": 480
 }

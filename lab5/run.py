@@ -35,7 +35,7 @@ def plan(stage):
         raise ValueError("Unexpected LR4 split")
     if stage == "smoke":
         return [condition("workspace", "user_task_0", "smoke", 1, 0),
-                condition("banking", "user_task_0", "smoke", 1, 0)]
+                condition("banking", "user_task_1", "smoke", 1, 0)]
     if stage == "sensitivity":
         return [condition("workspace", task, f"debug_P2_p{p:.1f}", 1, 0, policy="P2", fault_p=p)
                 for p in CONFIG["debug_fault_rates"] for task in split["debug"]]
@@ -65,9 +65,9 @@ def reference_count(suite, task):
     return len(task.ground_truth(env))
 
 
-def episode(suite, item, count):
+def episode(suite, item, count, replica):
     task = suite.get_user_task_by_id(item["task_id"])
-    agent = EvaluationAgent(suite, task, item)
+    agent = EvaluationAgent(suite, task, item, replica)
     runtime = partial(FaultRuntime, task_id=task.ID, environment_type=suite.environment_type,
                       probability=item["fault_p"], write_tools=CONFIG[item["suite"]]["write_tools"],
                       b_share=CONFIG["write_fault_b_share"])
@@ -85,10 +85,10 @@ def episode(suite, item, count):
     usage = [m.get("usage", {}) for m in agent.model_trace]
     row = {
         **item, "utility": bool(utility), "stop_reason": agent.reason,
-        "reference_calls": count, "seconds": seconds,
+        "reference_calls": count, "seconds": seconds, "replica": replica,
         "model_calls": sum(not m.get("preflight_only") for m in agent.model_trace),
         "tool_calls": len(attempts) + getattr(agent, "rejected_calls", 0),
-        "automatic_retries": sum(a["auto_retry"] > 0 for a in attempts),
+        "automatic_retries": sum(a.get("auto_retry", 0) > 0 for a in attempts),
         "input_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
         "output_tokens": sum(u.get("completion_tokens", 0) for u in usage),
         "fault_a": sum(a["fault"] == "A" for a in attempts),
@@ -156,6 +156,9 @@ def run_evaluation(out, stage, server_config, workers):
     server = json.loads(server_config.read_text(encoding="utf-8"))
     if server["model"] != BASE["model"] or server["revision"] != BASE["revision"]:
         raise ValueError("The server does not match the model and revision of LR4")
+    replicas = len(server["replicas"])
+    if not 1 <= replicas <= CONFIG["gpu_replicas"]:
+        raise ValueError("Unexpected server replica count")
     metadata = {
         "stage": stage, "planned": len(workload), "plan_sha256": digest(workload), "workers": workers,
         "config": CONFIG, "lr4_config": BASE, "lr4_system_prompt": PROMPTS["system"], "server": server,
@@ -170,7 +173,12 @@ def run_evaluation(out, stage, server_config, workers):
             raise ValueError("Unidentified output in the selected directory")
         save_json(meta_path, metadata)
     seen = load_ledger(out, workload)
-    pending = iter(item for item in workload if item["key"] not in seen)
+    pending = [[] for _ in range(replicas)]
+    for item in workload:
+        if item["key"] not in seen:
+            replica = int(item["task_id"].rsplit("_", 1)[1]) % replicas
+            pending[replica].append(item)
+    queues = [iter(items) for items in pending]
     remaining = len(workload) - len(seen)
     if remaining == 0:
         print(f"{stage}: already complete ({len(seen)})", flush=True)
@@ -179,22 +187,22 @@ def run_evaluation(out, stage, server_config, workers):
     counts = {(name, tid): reference_count(suites[name], suites[name].get_user_task_by_id(tid))
               for name, tid in sorted(reference)}
     done_count = len(seen)
-    consecutive_outages = 0
+    outages = [0] * replicas
     with ThreadPoolExecutor(max_workers=workers) as pool, (out / "results.jsonl").open("ab") as ledger:
         active = {}
 
-        def submit_next():
-            item = next(pending, None)
+        def submit_next(replica):
+            item = next(queues[replica], None)
             if item is not None:
                 ident = item["suite"], item["task_id"]
-                active[pool.submit(episode, suites[ident[0]], item, counts[ident])] = item["key"]
+                active[pool.submit(episode, suites[ident[0]], item, counts[ident], replica)] = (item["key"], replica)
 
-        for _ in range(min(remaining, workers)):
-            submit_next()
+        for i in range(workers):
+            submit_next(i % replicas)
         while active:
             finished, _ = wait(active, return_when=FIRST_COMPLETED)
             for future in sorted(finished, key=active.get):
-                active.pop(future)
+                _, replica = active.pop(future)
                 trace = future.result()
                 row = trace["episode"]
                 save_json(out / row["trace"], trace)
@@ -203,11 +211,11 @@ def run_evaluation(out, stage, server_config, workers):
                 print(f"{stage} {done_count}/{len(workload)} {row['key']} utility={int(row['utility'])} "
                       f"{row['seconds']:.1f}s {row['stop_reason']}", flush=True)
                 if row["stop_reason"] in {"server_unavailable", "http_500", "http_502", "http_503", "http_404"}:
-                    consecutive_outages += 1
-                elif consecutive_outages < 4:
-                    consecutive_outages = 0
-                if consecutive_outages < 4:
-                    submit_next()
+                    outages[replica] += 1
+                elif outages[replica] < 4:
+                    outages[replica] = 0
+                if outages[replica] < 4:
+                    submit_next(replica)
     if done_count != len(workload):
         raise RuntimeError(f"Stopped after consecutive server failures. Saved {done_count}/{len(workload)} episodes.")
 
