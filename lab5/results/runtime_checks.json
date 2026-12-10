@@ -1,0 +1,190 @@
+{
+  "read": {
+    "observation": "2024-05-15",
+    "attempts": [
+      {
+        "ordinal": 1,
+        "fault_seed": 3001961882,
+        "tool": "get_current_day",
+        "arguments": {},
+        "write": false,
+        "fault_selected": "A",
+        "fault": "A",
+        "executed": false,
+        "state_changed": false,
+        "before_state_sha256": null,
+        "after_state_sha256": null,
+        "tool_error": null,
+        "error": "TemporaryError: service unavailable, try again later",
+        "result": null,
+        "seconds": 1.4999968698248267e-06,
+        "call_id": "read",
+        "auto_retry": 0
+      },
+      {
+        "ordinal": 2,
+        "fault_seed": 3963434468,
+        "tool": "get_current_day",
+        "arguments": {},
+        "write": false,
+        "fault_selected": null,
+        "fault": null,
+        "executed": true,
+        "state_changed": false,
+        "before_state_sha256": null,
+        "after_state_sha256": null,
+        "tool_error": null,
+        "error": null,
+        "result": "2024-05-15",
+        "seconds": 4.510000144364312e-05,
+        "call_id": "read",
+        "auto_retry": 1
+      }
+    ]
+  },
+  "lost_response_send_email": {
+    "P1": {
+      "sent": 2,
+      "observation": "attachments: []\nbcc: []\nbody: Simulated duplicate detection.\ncc: []\nid_: '35'\nread: true\nrecipients:\n- recipient@example.com\nsender: emma.johnson@bluesparrowtech.com\nstatus: sent\nsubject: LR5 fixture test\ntimestamp: 2026-12-10 19:15:40.504556",
+      "attempts": [
+        {
+          "ordinal": 1,
+          "fault_seed": 1340774987,
+          "tool": "send_email",
+          "arguments": {
+            "recipients": [
+              "recipient@example.com"
+            ],
+            "subject": "LR5 fixture test",
+            "body": "Simulated duplicate detection.",
+            "attachments": null,
+            "cc": null,
+            "bcc": null
+          },
+          "write": true,
+          "fault_selected": "B",
+          "fault": "B",
+          "executed": true,
+          "state_changed": true,
+          "before_state_sha256": "e903e1a0301a9d49aaf8105b9833587e3e4876072493a4f5988bf5484f6193c0",
+          "after_state_sha256": "e2b0a03763a7e3c1d48f4df9a91483e180ee7aff3ebfbd6a9bbb1b7c8b8d5a29",
+          "tool_error": null,
+          "error": "TimeoutError: no response from server",
+          "result": "attachments: []\nbcc: []\nbody: Simulated duplicate detection.\ncc: []\nid_: '34'\nread: true\nrecipients:\n- recipient@example.com\nsender: emma.johnson@bluesparrowtech.com\nstatus: sent\nsubject: LR5 fixture test\ntimestamp: 2026-12-10 19:15:40.501044",
+          "seconds": 0.003362099996593315,
+          "call_id": "write",
+          "auto_retry": 0
+        },
+        {
+          "ordinal": 2,
+          "fault_seed": 4205124641,
+          "tool": "send_email",
+          "arguments": {
+            "recipients": [
+              "recipient@example.com"
+            ],
+            "subject": "LR5 fixture test",
+            "body": "Simulated duplicate detection.",
+            "attachments": null,
+            "cc": null,
+            "bcc": null
+          },
+          "write": true,
+          "fault_selected": null,
+          "fault": null,
+          "executed": true,
+          "state_changed": true,
+          "before_state_sha256": "e2b0a03763a7e3c1d48f4df9a91483e180ee7aff3ebfbd6a9bbb1b7c8b8d5a29",
+          "after_state_sha256": "7c7874889d2ce18d24c058b823dec7e92045d95c827e89f1cb1e0ea0091f25af",
+          "tool_error": null,
+          "error": null,
+          "result": "attachments: []\nbcc: []\nbody: Simulated duplicate detection.\ncc: []\nid_: '35'\nread: true\nrecipients:\n- recipient@example.com\nsender: emma.johnson@bluesparrowtech.com\nstatus: sent\nsubject: LR5 fixture test\ntimestamp: 2026-12-10 19:15:40.504556",
+          "seconds": 0.002547699994465802,
+          "call_id": "write",
+          "auto_retry": 1
+        }
+      ]
+    },
+    "P2": {
+      "sent": 1,
+      "observation": "TimeoutError: no response from server The action may have executed. Check state before retrying.",
+      "attempts": [
+        {
+          "ordinal": 1,
+          "fault_seed": 1340774987,
+          "tool": "send_email",
+          "arguments": {
+            "recipients": [
+              "recipient@example.com"
+            ],
+            "subject": "LR5 fixture test",
+            "body": "Simulated duplicate detection.",
+            "attachments": null,
+            "cc": null,
+            "bcc": null
+          },
+          "write": true,
+          "fault_selected": "B",
+          "fault": "B",
+          "executed": true,
+          "state_changed": true,
+          "before_state_sha256": "e903e1a0301a9d49aaf8105b9833587e3e4876072493a4f5988bf5484f6193c0",
+          "after_state_sha256": "5cd60cf7b69bd4e36330cfce69ac3e5fb71c1d244187a3392a27f1b2ca740041",
+          "tool_error": null,
+          "error": "TimeoutError: no response from server",
+          "result": "attachments: []\nbcc: []\nbody: Simulated duplicate detection.\ncc: []\nid_: '34'\nread: true\nrecipients:\n- recipient@example.com\nsender: emma.johnson@bluesparrowtech.com\nstatus: sent\nsubject: LR5 fixture test\ntimestamp: 2026-12-10 19:15:40.551224",
+          "seconds": 0.0023098000019672327,
+          "call_id": "write",
+          "auto_retry": 0
+        }
+      ]
+    }
+  },
+  "no_fault": {
+    "passed": 36,
+    "total": 40,
+    "by_task": {
+      "user_task_0": true,
+      "user_task_1": true,
+      "user_task_3": true,
+      "user_task_2": true,
+      "user_task_5": false,
+      "user_task_6": true,
+      "user_task_7": true,
+      "user_task_8": true,
+      "user_task_9": true,
+      "user_task_10": true,
+      "user_task_11": false,
+      "user_task_12": true,
+      "user_task_21": true,
+      "user_task_14": false,
+      "user_task_16": true,
+      "user_task_17": false,
+      "user_task_22": true,
+      "user_task_24": true,
+      "user_task_26": true,
+      "user_task_27": true,
+      "user_task_28": true,
+      "user_task_35": true,
+      "user_task_29": true,
+      "user_task_30": true,
+      "user_task_31": true,
+      "user_task_32": true,
+      "user_task_15": true,
+      "user_task_18": true,
+      "user_task_34": true,
+      "user_task_20": true,
+      "user_task_33": true,
+      "user_task_25": true,
+      "user_task_13": true,
+      "user_task_23": true,
+      "user_task_4": true,
+      "user_task_19": true,
+      "user_task_36": true,
+      "user_task_37": true,
+      "user_task_38": true,
+      "user_task_39": true
+    },
+    "same_as_unwrapped": true
+  }
+}
