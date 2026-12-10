@@ -42,11 +42,12 @@ def download(url, path, sha):
     print(f"Verified {path.name}", flush=True)
 
 
-def proxy():
-    from transformers import AutoTokenizer
+def model_adapter(native_count=False):
+    if not native_count:
+        from transformers import AutoTokenizer
 
-    tokenizer = AutoTokenizer.from_pretrained(BASE["model"], revision=BASE["revision"])
-    tokenizer.apply_chat_template([{"role": "user", "content": "Ready?"}], tokenize=True, return_dict=False)
+        tokenizer = AutoTokenizer.from_pretrained(BASE["model"], revision=BASE["revision"])
+        tokenizer.apply_chat_template([{"role": "user", "content": "Ready?"}], tokenize=True, return_dict=False)
 
     class ModelHandler(BaseHTTPRequestHandler):
         def log_message(self, format, *args):
@@ -62,11 +63,14 @@ def proxy():
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
-        def forward(self, path, body=None):
+        def forward(self, path, body=None, count=False):
             request = Request(SERVER_URL + path, data=body, headers={"Content-Type": "application/json"})
             try:
                 with urlopen(request, timeout=470) as response:
-                    self.reply(response.read(), response.status)
+                    result = response.read()
+                    if count:
+                        result = json.dumps({"count": json.loads(result)["input_tokens"]}).encode()
+                    self.reply(result, response.status)
             except HTTPError as exc:
                 self.reply(exc.read(), exc.code)
             except OSError as exc:
@@ -86,6 +90,11 @@ def proxy():
             if self.path == "/v1/chat/completions":
                 body.update(top_k=0, min_p=0.0, repeat_penalty=1.0, cache_prompt=True)
                 self.forward(self.path, json.dumps(body).encode())
+            elif native_count:
+                body.pop("add_generation_prompt", None)
+                if body.get("tools"):
+                    body["tool_choice"] = "auto"
+                self.forward("/v1/chat/completions/input_tokens", json.dumps(body).encode(), count=True)
             else:
                 tokens = tokenizer.apply_chat_template(
                     body["messages"], tools=body.get("tools"), tokenize=True, return_dict=False,
@@ -93,7 +102,11 @@ def proxy():
                 )
                 self.reply(json.dumps({"count": len(tokens)}).encode())
 
-    with ThreadingHTTPServer(("127.0.0.1", 8000), ModelHandler) as server:
+    return ThreadingHTTPServer(("127.0.0.1", 8000), ModelHandler)
+
+
+def proxy():
+    with model_adapter() as server:
         server.serve_forever()
 
 
