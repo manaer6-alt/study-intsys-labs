@@ -148,8 +148,14 @@ def load_ledger(out, workload):
     return seen
 
 
-def run_evaluation(out, stage, server_config, workers):
+def run_evaluation(out, stage, server_config, workers, shards=1, shard=0):
     workload = plan(stage)
+    if shards > 1:
+        tasks = {}
+        for item in workload:
+            ids = tasks.setdefault(item["suite"], {})
+            ids.setdefault(item["task_id"], len(ids))
+        workload = [item for item in workload if tasks[item["suite"]][item["task_id"]] % shards == shard]
     suites = load_suites()
     out.mkdir(parents=True, exist_ok=True)
     (out / "traces").mkdir(exist_ok=True)
@@ -161,6 +167,7 @@ def run_evaluation(out, stage, server_config, workers):
         raise ValueError("Unexpected server replica count")
     metadata = {
         "stage": stage, "planned": len(workload), "plan_sha256": digest(workload), "workers": workers,
+        "shards": shards, "shard": shard,
         "config": CONFIG, "lr4_config": BASE, "lr4_system_prompt": PROMPTS["system"], "server": server,
         "sha256": {file: hashlib.sha256((ROOT / file).read_bytes()).hexdigest() for file in INPUT_FILES},
     }
@@ -226,10 +233,14 @@ def main():
     parser.add_argument("--server-config", type=Path, required=True)
     parser.add_argument("--stage", choices=("smoke", "main", "sensitivity"), default="main")
     parser.add_argument("--workers", type=int, default=CONFIG["workers"])
+    parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--shard", type=int, default=0)
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
-    run_evaluation(args.out, args.stage, args.server_config, args.workers)
+    if not 0 <= args.shard < args.shards <= 10:
+        parser.error("Choose a shard index from 0 to shards - 1 and at most 10 shards")
+    run_evaluation(args.out, args.stage, args.server_config, args.workers, args.shards, args.shard)
 
 
 if __name__ == "__main__":
