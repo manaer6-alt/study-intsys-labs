@@ -52,7 +52,7 @@ def load(path):
     s=json.loads(path.read_text(encoding="utf-8-sig"))
     m=json.loads((path.parent/s["manifest"]).read_text(encoding="utf-8-sig"))
     if m["version"]!=s["version"] or m["benchmark"]!=s["benchmark"] or any(
-        r["version"]!=m["version"] or not r["trace_id"] for r in s["rows"]):
+        r["version"]!=m["version"] or (not r["trace_id"] and s["version"]!="off") for r in s["rows"]):
         raise ValueError("manifest mismatch or missing trace")
     return s
 

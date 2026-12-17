@@ -19,3 +19,18 @@ jobs:
       - run: python -m unittest discover -s lab7 -v
       - run: python lab7/control.py
       - run: python lab8/checks.py
+      - name: Compare three saved runs per task
+        if: always()
+        shell: bash
+        run: |
+          set -eu
+          version="$(cat lab7/current.txt | tr -d '\r\n')"
+          case "$version" in aa|candidate|repair|parameters) ;; *) exit 2 ;; esac
+          flags=()
+          if [ "${{ job.status }}" != "success" ]; then flags+=(--tests-failed); fi
+          python lab7/gate.py lab7/eval/base/summary.json "lab7/eval/$version/summary.json" --report lab7/results/ci.md "${flags[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-report
+          path: lab7/results/ci.md
