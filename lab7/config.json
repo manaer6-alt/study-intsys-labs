@@ -1,0 +1,18 @@
+{
+  "seed": 0,
+  "temperature": 0,
+  "tool_limit": 15,
+  "cut": 2000,
+  "warning": "\n[Result truncated. Narrow your query to recover missing information.]",
+  "versions": [
+    "off",
+    "on",
+    "base",
+    "aa",
+    "candidate",
+    "repair",
+    "parameters"
+  ],
+  "workers_per_gpu": 5,
+  "model_seqs": 6
+}
