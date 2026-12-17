@@ -36,7 +36,7 @@ def schema_client(replica):
         def post(path,body):
             req=urllib.request.Request(f"http://127.0.0.1:{8000+replica}/"+path,json.dumps(body).encode(),
                                        {"Content-Type":"application/json"})
-            with urllib.request.urlopen(req,timeout=480) as r: return json.load(r)
+            with urllib.request.urlopen(req,timeout=1800) as r: return json.load(r)
         req={"model":BASE["model"],"messages":messages}
         if tools: req["tools"]=tools
         if post("tokenize",dict(req,add_generation_prompt=True))["count"]+BASE["max_output_tokens"]>BASE["context_limit"]:
@@ -132,8 +132,8 @@ def evaluate(out,stage,replicas,modes=MODES):
                 "lab7/config.json","lab5/agent.py","lab5/faults.py","lab5/config.json","lab4/prompts.json","lab4/agent_debug.py","lab4/config.json"])
         print(a.version,uid,a.reason,flush=True)
         return d["result"]
-    with ThreadPoolExecutor(max_workers=bench.CFG["workers_per_gpu"]*replicas) as pool:
-        rows=list(pool.map(run,[(u,m,c) for m in modes for u in ids for c in ("clean","test")]))
+    with ThreadPoolExecutor(max_workers=2*replicas) as pool:
+        rows=list(pool.map(run,[(u,m,c) for m in modes for c in ("clean","test") for u in ids]))
     save(out/"summary.json",rows)
 
 if __name__=="__main__":

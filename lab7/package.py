@@ -60,7 +60,7 @@ finally:
     shutil.make_archive(str(out.parent/"agent78-{args.stage}"),"zip",out)
 """
 args.out.mkdir(parents=True,exist_ok=True)
-slug = "intsys-agent78-"+args.stage
+slug = "intsys-agent78-"+args.stage+("-retry" if args.stage=="final" else "")
 metadata = dict(id=args.owner+"/"+slug,title=slug.replace("-"," ").title(),code_file="main.py",
                 language="python",kernel_type="script",is_private=True,enable_gpu=True,enable_internet=True)
 (args.out/"main.py").write_text(bootstrap, encoding="utf8")
