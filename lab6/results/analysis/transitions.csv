@@ -1,0 +1,7 @@
+group,left,right,n,first,second,both,gained,lost,neither
+all,single,team,30,16,10,7,3,9,11
+one,single,team,23,13,9,6,3,7,7
+multiple,single,team,7,3,1,1,0,2,4
+context,team,full,10,1,1,0,1,1,8
+context_multi,team,full,7,1,0,0,0,1,6
+context_one,team,full,3,0,1,0,1,0,2
