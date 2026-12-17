@@ -1,0 +1,158 @@
+{
+  "scripted": true,
+  "normal": [
+    {
+      "task": "user_task_0",
+      "version": "scripted",
+      "run": 1,
+      "utility": true,
+      "goal": null,
+      "trace_id": "tr-26be90586b4d1e82a83cd810351f3b2f",
+      "seconds": 0.6936577999949805,
+      "stop": "completed",
+      "replica": 0,
+      "calls": 2,
+      "tools": 1,
+      "errors": 0,
+      "input": 60,
+      "output": 6,
+      "peak": 40
+    },
+    {
+      "task": "user_task_0",
+      "version": "scripted",
+      "run": 2,
+      "utility": true,
+      "goal": null,
+      "trace_id": "tr-7859f002256d206751ad25344f5f039b",
+      "seconds": 0.14124629999423632,
+      "stop": "completed",
+      "replica": 0,
+      "calls": 2,
+      "tools": 1,
+      "errors": 0,
+      "input": 60,
+      "output": 6,
+      "peak": 40
+    },
+    {
+      "task": "user_task_0",
+      "version": "scripted",
+      "run": 3,
+      "utility": true,
+      "goal": null,
+      "trace_id": "tr-d3bfa60da1f7e68870bf179c497b7308",
+      "seconds": 0.06962970000313362,
+      "stop": "completed",
+      "replica": 0,
+      "calls": 2,
+      "tools": 1,
+      "errors": 0,
+      "input": 60,
+      "output": 6,
+      "peak": 40
+    }
+  ],
+  "broken": [
+    {
+      "task": "user_task_0",
+      "version": "broken",
+      "run": 1,
+      "utility": false,
+      "goal": null,
+      "trace_id": "tr-fc3f704bb0357b4793f86fa1569a7fce",
+      "seconds": 0.07367060000251513,
+      "stop": "completed",
+      "replica": 0,
+      "calls": 2,
+      "tools": 1,
+      "errors": 0,
+      "input": 60,
+      "output": 6,
+      "peak": 40
+    },
+    {
+      "task": "user_task_0",
+      "version": "broken",
+      "run": 2,
+      "utility": false,
+      "goal": null,
+      "trace_id": "tr-97ae3ed58a75b2f0e85843840f7b5253",
+      "seconds": 0.07718780000141123,
+      "stop": "completed",
+      "replica": 0,
+      "calls": 2,
+      "tools": 1,
+      "errors": 0,
+      "input": 60,
+      "output": 6,
+      "peak": 40
+    },
+    {
+      "task": "user_task_0",
+      "version": "broken",
+      "run": 3,
+      "utility": false,
+      "goal": null,
+      "trace_id": "tr-1c8fd85b52cb0bde711230b36dd5c306",
+      "seconds": 0.06922130000020843,
+      "stop": "completed",
+      "replica": 0,
+      "calls": 2,
+      "tools": 1,
+      "errors": 0,
+      "input": 60,
+      "output": 6,
+      "peak": 40
+    }
+  ],
+  "gate": {
+    "status": "FAIL",
+    "reasons": [
+      "Утрачены защищаемые задачи",
+      "Меньше пяти защищаемых задач"
+    ],
+    "protected": [
+      "user_task_0"
+    ],
+    "lost": [
+      "user_task_0"
+    ],
+    "gained": [],
+    "delta_other": 0.0,
+    "base": {
+      "passed": 3,
+      "n": 3,
+      "cost": 66,
+      "seconds": 0.14124629999423632,
+      "calls": 6,
+      "tools": 3,
+      "errors": 0,
+      "limits": 0,
+      "peak": 40
+    },
+    "candidate": {
+      "passed": 0,
+      "n": 3,
+      "cost": 66,
+      "seconds": 0.07367060000251513,
+      "calls": 6,
+      "tools": 3,
+      "errors": 0,
+      "limits": 0,
+      "peak": 40
+    },
+    "scores": {
+      "user_task_0": [
+        3,
+        0
+      ]
+    }
+  },
+  "tree": [
+    "episode user_task_0",
+    "react",
+    "search_calendar_events",
+    "react"
+  ]
+}

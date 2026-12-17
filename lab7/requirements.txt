@@ -1,0 +1,2 @@
+-r ../lab5/requirements-agent.txt
+mlflow==3.17.2
