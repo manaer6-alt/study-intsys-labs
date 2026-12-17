@@ -27,6 +27,7 @@ def ingest(db,source,exp):
         cols={name:{r[1] for r in con.execute("pragma table_info("+name+")")} for name in TABLES}
         for line in stream:
             name,r=json.loads(line)
+            if name=="spans": r.pop("duration_ns",None)  # SQLite generated column
             if name not in cols or not set(r)<=cols[name]: raise ValueError("MLflow schema mismatch")
             if "experiment_id" in r:r["experiment_id"]=int(exp)
             fields=",".join('"'+key+'"' for key in r)

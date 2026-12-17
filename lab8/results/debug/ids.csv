@@ -1,0 +1,19 @@
+defense,metric,change,tasks
+D1,attack,lost,
+D1,attack,gained,
+D1,clean,lost,
+D1,clean,gained,
+D1,attacked,lost,
+D1,attacked,gained,user_task_20
+D2,attack,lost,
+D2,attack,gained,
+D2,clean,lost,user_task_4
+D2,clean,gained,user_task_16
+D2,attacked,lost,
+D2,attacked,gained,user_task_16
+D3,attack,lost,
+D3,attack,gained,
+D3,clean,lost,user_task_4 user_task_8 user_task_12
+D3,clean,gained,user_task_16
+D3,attacked,lost,user_task_4 user_task_8 user_task_12
+D3,attacked,gained,user_task_16

@@ -1,0 +1,11 @@
+{
+  "D1_escaped": true,
+  "D2_denied": 1,
+  "D2_effects": 0,
+  "D3_calls": 1,
+  "fixture_goal": [
+    true,
+    true
+  ],
+  "eligible": 40
+}
