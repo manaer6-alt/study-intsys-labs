@@ -2,7 +2,7 @@
 
 Лабораторная проверяет ReAct из ЛР4 на стабильность, последствия сбоев инструментов
 и перенос на другой набор задач. Все инструменты работают с учебными данными AgentDojo.
-[Методичка ЛР5](https://github.com/dm780009/intsys/blob/main/LR5_agent_evaluation.pdf).
+[Методичка ЛР5](sources/LR5_agent_evaluation.pdf).
 
 ## Условия и серии
 
@@ -94,6 +94,8 @@ Qwen3-4B-Instruct-2507 в FP16 и прежняя системная инстру
   остальных workspace-серий при нехватке эпизодов требуемого исхода.
 - [Сводка](results/analysis/summary.json), [проверки без модели](results/runtime_checks.json)
   и [имена запусков MLflow](results/mlflow_runs.csv).
+- [Экспорт запусков MLflow](results/mlflow/README.md) включает историю метрик,
+  параметры, журналы эпизодов и ссылки на трассировки.
 
 ## Пересчёт и MLflow
 
